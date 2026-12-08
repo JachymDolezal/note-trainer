@@ -1,0 +1,62 @@
+.fretboard {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.fb-wood { fill: var(--wood); }
+.fb-inlay { fill: var(--inlay); opacity: 0.22; }
+.fb-shade { fill: var(--shade); pointer-events: none; }
+.fb-fret { stroke: var(--fret); stroke-width: 3; }
+.fb-nut { stroke: var(--nut); stroke-width: 8; }
+.fb-string { stroke: var(--string); }
+.fb-string-name,
+.fb-fret-num {
+  fill: var(--muted);
+  font-size: 14px;
+  dominant-baseline: central;
+}
+.fb-fret-num { text-anchor: middle; }
+.fb-string-name { font-weight: 600; }
+.fb-hit { fill: transparent; cursor: pointer; }
+.fb-hit:hover { fill: rgba(255, 255, 255, 0.06); }
+
+.mk { pointer-events: none; }
+.mk text {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-size: 13px;
+  font-weight: 700;
+  fill: #fff;
+}
+.mk circle { stroke-width: 2.5; }
+
+.mk--label text { fill: var(--label); font-weight: 500; font-size: 13px; }
+.mk--scale circle { fill: var(--scale); stroke: none; }
+.mk--scale text { font-size: 11px; fill: var(--text); font-weight: 600; }
+.mk--root circle { fill: none; stroke: var(--root); }
+.mk--root text { font-size: 11px; fill: var(--root); }
+.mk--target circle { fill: var(--target); stroke: #fff; stroke-dasharray: 4 3; }
+.mk--played circle { fill: var(--played); stroke: #fff; }
+.mk--correct circle { fill: var(--good); stroke: #fff; }
+.mk--near circle { fill: var(--near); stroke: #fff; }
+.mk--near text { fill: #1b1b1b; }
+.mk--wrong circle { fill: var(--bad); stroke: #fff; }
+
+.mk.is-dim { opacity: 0.4; }
+
+.mk--played circle,
+.mk--correct circle,
+.mk--near circle,
+.mk--wrong circle {
+  animation: mk-pop 160ms ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes mk-pop {
+  from { transform: scale(0.5); opacity: 0.3; }
+  to { transform: scale(1); opacity: 1; }
+}

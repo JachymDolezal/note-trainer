@@ -1,0 +1,16 @@
+.staff {
+  position: relative;
+  background: var(--paper);
+  border-radius: 10px;
+  color: #111;
+  flex: none;
+}
+.staff svg { display: block; }
+.staff__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #666;
+  font-size: 13px;
+}
